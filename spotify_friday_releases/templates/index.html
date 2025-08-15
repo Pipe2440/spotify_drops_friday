@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Reggaeton Drops</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="site-title">
+                    <i class="fas fa-music"></i>
+                    Fresh Reggaeton Drops
+                </h1>
+                <p class="site-subtitle">Discover the hottest reggaeton releases every Friday</p>
+            </div>
+        </header>
+
+        <!-- Filter Form -->
+        <form method="get" class="filter-nav">
+            <div class="filter-container">
+                <button type="submit" name="filter" value="this_week" class="filter-btn {% if current_filter == 'this_week' %}active{% endif %}">
+                    <i class="fas fa-fire"></i> This Week's Drops
+                </button>
+                <button type="submit" name="filter" value="past" class="filter-btn {% if current_filter == 'past' %}active{% endif %}">
+                    <i class="fas fa-clock"></i> Past Weeks
+                </button>
+                <button type="submit" name="filter" value="all" class="filter-btn {% if current_filter == 'all' %}active{% endif %}">
+                    <i class="fas fa-infinity"></i> All Time
+                </button>
+            </div>
+        </form>
+
+        <!-- Main Section -->
+        <main class="main-content">
+            {% if releases %}
+                <div class="releases-grid">
+                    {% for release in releases %}
+                    <div class="release-card">
+                        <div class="card-image">
+                            <img src="{{ release.album_cover_url }}" alt="{{ release.release_name }}" loading="lazy">
+                            <div class="image-overlay">
+                                <a href="{{ release.spotify_url }}" target="_blank" class="spotify-btn">
+                                    <i class="fab fa-spotify"></i> <span>Listen</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <h3 class="release-title">{{ release.release_name }}</h3>
+                                {% if release.popularity %}
+                                <div class="popularity-badge">
+                                    <i class="fas fa-star"></i> {{ release.popularity }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <p class="artist-name">{{ release.artist_name }}</p>
+                            <div class="release-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>{{ release.release_date }}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-music"></i>
+                                    <span>{{ release.total_tracks }} track{{ 's' if release.total_tracks != 1 else '' }}</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="week-label">Week of {{ release.drop_week }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-content">
+                        <i class="fas fa-search"></i>
+                        <h3>No releases found</h3>
+                        <p>Try adjusting your filter</p>
+                    </div>
+                </div>
+            {% endif %}
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Fresh Reggaeton Drops. Made with <i class="fas fa-heart"></i> for reggaeton lovers.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
